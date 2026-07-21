@@ -1,0 +1,18 @@
+{
+    "mcpServers": {
+        "playwright": {
+            "command": "npx",
+            "args": [
+                "@playwright/mcp@latest"
+            ]
+        },
+        "laravel-boost": {
+            "command": "wsl.exe",
+            "args": [
+                "/usr/bin/php8.3",
+                "/home/arymprayoga/cms-filament-plain/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}

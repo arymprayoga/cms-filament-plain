@@ -1,0 +1,14 @@
+node_modules/
+vendor/
+storage/.phpunit.result.cache
+.env
+.git/
+.idea/
+.paul/
+dump.rdb
+*.log
+.DS_Store
+Thumbs.db
+tests/
+phpunit.xml
+.phpunit.cache

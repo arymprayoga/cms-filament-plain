@@ -1,0 +1,650 @@
+{
+  "info": {
+    "name": "Headless CMS API",
+    "description": "Collection for Headless CMS API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "domain",
+      "value": "global",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "logout"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Me (Get Current User)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "me"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Articles",
+      "description": "Read-only API for Articles. Fields: id, title, subtitle, slug, content, status, published_at, featured, featured_image_url, created_at, updated_at, author{ id, name }",
+      "item": [
+        {
+          "name": "List Articles",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/articles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "articles"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show Article",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/articles/:article",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "articles", ":article"],
+              "variable": [
+                { "key": "article", "value": "1", "description": "Article ID" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "description": "Read-only API for Categories. Fields: id, name, subtitle, slug, description, featured, featured_image_url, cover_image_url, created_at, updated_at",
+      "item": [
+        {
+          "name": "List Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "categories"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show Category",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/categories/:category",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "categories", ":category"],
+              "variable": [
+                { "key": "category", "value": "1", "description": "Category ID" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "description": "Read-only API for Products. Fields: id, title, slug, description, featured_image_url, gallery_images_url, categories[], created_at, updated_at",
+      "item": [
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "products"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show Product",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/products/:product",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "products", ":product"],
+              "variable": [
+                { "key": "product", "value": "1", "description": "Product ID" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Milestones",
+      "description": "Read-only API for Milestones. Fields: id, title, slug, year, description, featured, featured_image_url, created_at, updated_at",
+      "item": [
+        {
+          "name": "List Milestones",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/milestones",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "milestones"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show Milestone",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/milestones/:milestone",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "milestones", ":milestone"],
+              "variable": [
+                { "key": "milestone", "value": "1", "description": "Milestone ID" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Hero Slides",
+      "description": "Read-only API for Hero Slides. Fields: id, title, slug, description, link, button_text, sort_order, is_active, featured_image_url, created_at, updated_at",
+      "item": [
+        {
+          "name": "List Hero Slides",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/hero-slides",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "hero-slides"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show Hero Slide",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/hero-slides/:hero_slide",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "hero-slides", ":hero_slide"],
+              "variable": [
+                { "key": "hero_slide", "value": "1", "description": "Hero Slide ID" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Promotion Banners",
+      "description": "Read-only API for Promotion Banners. Fields: id, title, description, is_active, sort_order, created_at, updated_at",
+      "item": [
+        {
+          "name": "List Promotion Banners",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/promotion-banners",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "promotion-banners"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show Promotion Banner",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/promotion-banners/:promotionBanner",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "promotion-banners", ":promotionBanner"],
+              "variable": [
+                { "key": "promotionBanner", "value": "1", "description": "Promotion Banner ID" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Home Sections",
+      "description": "Read-only API for Home Sections. Fields: id, title, subtitle, redirect_link, image_url, is_active, sort_order, created_at, updated_at",
+      "item": [
+        {
+          "name": "List Home Sections",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/home-sections",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "home-sections"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show Home Section",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/home-sections/:homeSection",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "home-sections", ":homeSection"],
+              "variable": [
+                { "key": "homeSection", "value": "1", "description": "Home Section ID" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Email Settings",
+      "description": "Read-only API for Email Settings. Fields: id, subject, body, cc, image_url, is_active, sort_order, created_at, updated_at",
+      "item": [
+        {
+          "name": "List Email Settings",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/email-settings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "email-settings"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show Email Setting",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/email-settings/:emailSetting",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "email-settings", ":emailSetting"],
+              "variable": [
+                { "key": "emailSetting", "value": "1", "description": "Email Setting ID" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Contacts",
+      "description": "Write-only API for Contact form submissions. Fields: name, email, inquiry_type, message",
+      "item": [
+        {
+          "name": "Create Contact",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"inquiry_type\": \"general\",\n  \"message\": \"I would like to know more about your services.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/contacts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "contacts"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "KOLs",
+      "description": "Read-only API for KOLs. Fields: id, judul, slug, video, caption, thumbnail_url, video_file_url, featured, is_active, sort_order, created_at, updated_at",
+      "item": [
+        {
+          "name": "List KOLs",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/kols",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "kols"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show KOL",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/kols/:kol",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "kols", ":kol"],
+              "variable": [
+                { "key": "kol", "value": "1", "description": "KOL ID" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "KOL Applications",
+      "description": "Write-only API for KOL application submissions. Fields: full_name, email, country, primary_platform, profile_links, content_description, audience_size, why_interested",
+      "item": [
+        {
+          "name": "Create KOL Application",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Jane Smith\",\n  \"email\": \"jane@example.com\",\n  \"country\": \"Indonesia\",\n  \"primary_platform\": \"Instagram\",\n  \"profile_links\": \"https://instagram.com/janesmith\",\n  \"content_description\": \"Lifestyle and beauty content creator\",\n  \"audience_size\": \"100K-500K\",\n  \"why_interested\": \"I am passionate about your brand and would love to collaborate.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/kol-applications",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "kol-applications"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "How-to Guides",
+      "description": "Read-only API for How-to Guides. Fields: id, title, subtitle, slug, content, status, published_at, featured, featured_image_url, created_at, updated_at, author{ id, name }",
+      "item": [
+        {
+          "name": "List How-to Guides",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/how-to-guides",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "how-to-guides"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show How-to Guide",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/how-to-guides/:howToGuide",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "how-to-guides", ":howToGuide"],
+              "variable": [
+                { "key": "howToGuide", "value": "1", "description": "How-to Guide ID" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tutorials",
+      "description": "Read-only API for Tutorials. Fields: id, title, slug, description, video_url, thumbnail_url, video_file_url, is_active, sort_order, created_at, updated_at",
+      "item": [
+        {
+          "name": "List Tutorials",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/tutorials",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "tutorials"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show Tutorial",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/tutorials/:tutorial",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "tutorials", ":tutorial"],
+              "variable": [
+                { "key": "tutorial", "value": "1", "description": "Tutorial ID" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Business Applications",
+      "description": "Write-only API for Business application submissions. Fields: company_name, business_type, contact_person, business_email, country, sales_channel, company_website, brands_carried",
+      "item": [
+        {
+          "name": "Create Business Application",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_name\": \"Acme Corp\",\n  \"business_type\": \"Distributor\",\n  \"contact_person\": \"John Doe\",\n  \"business_email\": \"john@acme.com\",\n  \"country\": \"Indonesia\",\n  \"sales_channel\": \"Online & Offline\",\n  \"company_website\": \"https://acme.com\",\n  \"brands_carried\": \"Brand A, Brand B\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/business-applications",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "business-applications"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Social Media",
+      "description": "Single-row API for social media links. Fields: id, tiktok_url, facebook_url, linkedin_url, instagram_url, created_at, updated_at",
+      "item": [
+        {
+          "name": "Get Social Media Links",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/social-media",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "social-media"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "description": "Cross-resource search API. Searches across Article (published), Category, Product, Kol (active), Milestone, Tutorial (active), HowToGuide (published). Response: { query, results: { articles[], categories[], products[], kols[], milestones[], tutorials[], how_to_guides[] } }",
+      "item": [
+        {
+          "name": "Search",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/{{domain}}/search?q=",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "{{domain}}", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Search query string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

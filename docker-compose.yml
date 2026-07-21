@@ -1,0 +1,88 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: headless-cms-app
+    ports:
+      - "8001:80"
+    env_file:
+      - .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - storage_data:/var/www/html/storage/app/public
+      - build_data:/var/www/html/public/build
+      # - /path/to/host/backups:/var/www/html/storage/app/backups
+    restart: unless-stopped
+    # Memory limits - adjust based on your server resources
+    # With pm.max_children=15 and 256MB PHP memory_limit,
+    # the app container needs at least 1GB, recommended 2GB
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 1G
+
+  mysql:
+    image: mysql:8.0
+    container_name: headless-cms-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_password}
+      MYSQL_DATABASE: ${DB_DATABASE:-headless_cms}
+      MYSQL_USER: ${DB_USERNAME:-cms_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-change_me_in_production}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  # Expose MySQL externally via profile — not active by default
+  # To enable: set COMPOSE_PROFILES=expose-db in your environment
+  # and optionally set MYSQL_PORT (default: 3306)
+  # Uses socat to proxy connections to the mysql container
+  mysql-expose:
+    image: alpine/socat
+    container_name: headless-cms-mysql-expose
+    profiles:
+      - expose-db
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    command: TCP-LISTEN:3306,fork,reuseaddr TCP:mysql:3306
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: headless-cms-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+    driver: local
+  redis_data:
+    driver: local
+  storage_data:
+    driver: local
+  build_data:
+    driver: local
